@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{title}}</title>
+</head>
+<body>
+  <h1>{{message}}</h1>
+
+  <h3>Auth</h3>
+  <ul>
+    <li><a href="/auth/login">Login with Cognito</a></li>
+    <li><a href="/auth/logout">Logout</a></li>
+  </ul>
+
+<form method="GET" action="https://login.microsoftonline.com/common/oauth2/v2.0/authorize">
+  <input type="hidden" name="client_id" value="366907f0-afbb-47cc-b9ee-2845e382a6e6" />
+  <input type="hidden" name="response_type" value="code" />
+  <input type="hidden" name="redirect_uri" value="http://localhost:3000/auth/microsoft" />
+  <input type="hidden" name="response_mode" value="query" />
+  <input type="hidden" name="scope" value="offline_access https://outlook.office.com/IMAP.AccessAsUser.All" />
+  <input type="hidden" name="prompt" value="consent" />
+  
+  <!-- Capture email to use as login_hint and for token binding -->
+  <label for="email">Outlook Email:</label>
+  <input type="email" name="login_hint" id="email" placeholder="e.g. mkannan.01@hotmail.com" required />
+
+  <input type="hidden" name="state" id="state" />
+
+  <button type="submit">Connect Outlook IMAP</button>
+
+  <script>
+    // Automatically set state = login_hint before submit
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function () {
+      document.getElementById('state').value = document.getElementById('email').value;
+    });
+  </script>
+</form>
+
+
+
+  <h3>APIs (Use Postman or curl)</h3>
+  <p>Use your <code>id_token</code> from Cognito to test the APIs below.</p>
+  <pre>
+    GET /users/profile
+    PUT /users/profile
+    POST /users/create
+    GET /users/list
+    POST /auth/token
+  </pre>
+</body>
+</html>

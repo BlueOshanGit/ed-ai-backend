@@ -1,0 +1,10 @@
+module.exports = {
+  REGION: process.env.AWS_REGION,
+  USER_POOL_ID: process.env.COGNITO_USER_POOL_ID,
+  CLIENT_ID: process.env.COGNITO_CLIENT_ID,
+  CLIENT_SECRET: process.env.COGNITO_CLIENT_SECRET,
+  REDIRECT_URI: process.env.COGNITO_REDIRECT_URI,
+  COGNITO_DOMAIN: process.env.COGNITO_DOMAIN,
+  JWT_SECRET: process.env.APP_JWT_SECRET
+};
+  

@@ -1,0 +1,6 @@
+<h1>Welcome to the App</h1>
+{{#if user}}
+  <p>Hello {{user.email}} | <a href="/auth/logout">Logout</a> | <a href="/users/profile">Profile</a></p>
+{{else}}
+  <p><a href="/auth/login">Login with Cognito</a></p>
+{{/if}}
